@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -44,18 +47,9 @@ jobs:
       - name: Configure
         working-directory: src
         run: |
-          printf 'CONFIG_TARGET_mediatek=y\nCONFIG_TARGET_mediatek_filogic=y\n' > .config
-          make defconfig
-          echo '--- device symbols ---'
-          grep -n 'rax3000m' .config || true
-          SYM=$(grep -oE 'CONFIG_TARGET_mediatek_filogic_DEVICE_[A-Za-z0-9_-]+' .config | grep 'ubootmod' | head -1)
-          echo "SYM=$SYM"
-          test -n "$SYM"
-          sed -i "s|^# ${SYM} is not set|${SYM}=y|" .config
-          make defconfig
-          echo '--- after ---'
-          grep -n 'rax3000m' .config
-          grep -q "^${SYM}=y" .config
+          bash "$GITHUB_WORKSPACE/files/configure.sh" > /tmp/cfg.log 2>&1 || true
+          tail -80 /tmp/cfg.log
+          grep -q "DEVICE_cmcc_rax3000m-nand-ubootmod=y" .config
 
       - name: Build
         working-directory: src
@@ -79,3 +73,24 @@ jobs:
             src/bin/targets/mediatek/filogic/profiles.json
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Publish release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: RAX3000M ubootmod 25.12.2 build ${{ github.run_number }}
+          body: ImmortalWrt 25.12.2 for CMCC RAX3000M NAND (custom U-Boot layout, kernel+rootfs)
+          files: |
+            src/bin/targets/mediatek/filogic/*sysupgrade*
+
+      - name: Push diagnostics
+        if: failure()
+        run: |
+          cp /tmp/cfg.log diag-configure.log 2>/dev/null || echo "no cfg.log" > diag-configure.log
+          git config user.name diag
+          git config user.email diag@local
+          git checkout -B diag
+          git add -f diag-configure.log
+          git commit -m "diag $(date -u +%FT%TZ)" || true
+          git push -f origin diag || true
