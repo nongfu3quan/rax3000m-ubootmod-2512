@@ -1,0 +1,58 @@
++ printf 'CONFIG_TARGET_mediatek=y\nCONFIG_TARGET_mediatek_filogic=y\n'
++ make defconfig
+
+#
+# configuration written to .config
+#
++ echo EXIT_defconfig1=0
+EXIT_defconfig1=0
++ echo '--- DEVICE_ 符号总数 ---'
+--- DEVICE_ 符号总数 ---
++ grep -c DEVICE_ .config
+190
++ echo '--- rax3000m 相关符号 ---'
+--- rax3000m 相关符号 ---
++ grep rax3000m .config
+# CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000m is not set
+# CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000me is not set
+# CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000m-nand-ubootmod is not set
+++ grep -oE 'CONFIG_TARGET_mediatek_filogic_DEVICE_[A-Za-z0-9_-]+' .config
+++ grep ubootmod
+++ head -1
++ SYM=CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod
++ echo 'SYM=[CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod]'
+SYM=[CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod]
++ '[' -n CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod ']'
++ sed -i 's|^# CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod is not set|CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod=y|' .config
++ make defconfig
+.config:190:warning: override: TARGET_mediatek_filogic_DEVICE_openwrt_one changes choice state
+#
+# configuration written to .config
+#
++ echo EXIT_defconfig2=0
+EXIT_defconfig2=0
++ echo '--- 选中的设备 ---'
+--- 选中的设备 ---
++ grep -n ubootmod .config
+64:# CONFIG_TARGET_mediatek_filogic_DEVICE_acer_predator-w6x-ubootmod is not set
+83:# CONFIG_TARGET_mediatek_filogic_DEVICE_asus_zenwifi-bt8-ubootmod is not set
+92:# CONFIG_TARGET_mediatek_filogic_DEVICE_cetron_ct3003-ubootmod is not set
+94:# CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_a10-ubootmod is not set
+99:# CONFIG_TARGET_mediatek_filogic_DEVICE_comfast_cf-wr632ax-ubootmod is not set
+108:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_m3000-v1-ubootmod is not set
+110:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_m3000-v2-yt8821-ubootmod is not set
+114:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_tr3000-v1-ubootmod is not set
+117:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wr3000e-v1-ubootmod is not set
+119:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wr3000s-v1-ubootmod is not set
+121:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wr3000h-v1-ubootmod is not set
+123:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wr3000p-v1-ubootmod is not set
+126:# CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wbr3000uax-v1-ubootmod is not set
+164:# CONFIG_TARGET_mediatek_filogic_DEVICE_livinet_zr-3020-ubootmod is not set
+194:# CONFIG_TARGET_mediatek_filogic_DEVICE_routerich_ax3000-ubootmod is not set
+227:# CONFIG_TARGET_mediatek_filogic_DEVICE_wavlink_wl-wnt100x3-ubootmod is not set
+230:# CONFIG_TARGET_mediatek_filogic_DEVICE_xiaomi_mi-router-ax3000t-ubootmod is not set
+232:# CONFIG_TARGET_mediatek_filogic_DEVICE_xiaomi_mi-router-wr30u-ubootmod is not set
+234:# CONFIG_TARGET_mediatek_filogic_DEVICE_xiaomi_redmi-router-ax6000-ubootmod is not set
+243:# CONFIG_TARGET_mediatek_filogic_DEVICE_zyxel_ex5601-t0-ubootmod is not set
+246:# CONFIG_TARGET_mediatek_filogic_DEVICE_zyxel_wx5600-t0-ubootmod is not set
+247:# CONFIG_TARGET_mediatek_filogic_DEVICE_cmcc_rax3000m-nand-ubootmod is not set
